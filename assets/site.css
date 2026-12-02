@@ -179,3 +179,9 @@ main { flex: 1; }
 .guide-body .faq details:last-child { border: 0; }
 .guide-contact { margin-top: 1.75rem; }
 @media (max-width: 35rem) { .guide-body { padding-left: 1rem; } }
+
+.analytics-settings { margin-top: 1rem; font-size: .88rem; }
+.analytics-settings summary { cursor: pointer; width: fit-content; }
+.footer .analytics-settings p { max-width: 65ch; margin-top: .6rem; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.analytics-actions button { cursor: pointer; }
