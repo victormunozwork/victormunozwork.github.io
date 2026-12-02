@@ -67,9 +67,9 @@ li + li { margin-top: .35rem; }
 [data-category="communications"] { --category: var(--communications); --tint: #f3edf4; }
 .card { min-width: 0; padding: 1.15rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); }
 .service-card, .engagement-card { position: relative; display: flex; flex-direction: column; }
-.service-card a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.service-card a:focus-visible::after { outline: 3px solid var(--navy); outline-offset: 3px; }
-.service-card:hover, .service-card:focus-within { border-color: var(--category); }
+.service-card a::after, .project-card .card-action::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.service-card a:focus-visible::after, .project-card .card-action:focus-visible::after { outline: 3px solid var(--navy); outline-offset: 3px; }
+.service-card:hover, .service-card:focus-within, .project-card:hover, .project-card:focus-within { border-color: var(--category); }
 .card-top { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; color: var(--category); font-size: .875rem; font-weight: 600; }
 .icon { --icon-tint: var(--tint, var(--mocha)); flex: none; display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .35rem; background: var(--icon-tint); color: var(--category, var(--cocoa)); }
 .icon svg { width: 1.28rem; height: 1.28rem; }
@@ -208,16 +208,16 @@ main { flex: 1; }
 .analytics-actions button { cursor: pointer; }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space); }
-.project-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-.project-cover { aspect-ratio: 3 / 2; display: grid; place-items: center; background: var(--mocha); overflow: hidden; }
+.project-card { position: relative; display: flex; flex-direction: column; padding: 0; }
+.project-cover { border-radius: var(--radius) var(--radius) 0 0; aspect-ratio: 3 / 2; display: grid; place-items: center; background: var(--mocha); overflow: hidden; }
 .project-cover img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .project-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: var(--space); }
 .project-card :is(h2, h3) { font-size: 1.18rem; margin: 0 0 .45rem; }
 .project-card p { margin-bottom: .65rem; }
 .project-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0 0 .65rem; list-style: none; }
 .project-tags li { margin: 0; padding: .32rem .75rem; background: #efe8e2; color: #6b605a; border-radius: 999px; font-size: .95rem; font-weight: 400; line-height: 1.2; }
-.card-action { display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; margin-top: auto; font-weight: 600; text-decoration: none; }
-.card-action:hover { color: var(--ink); }
+.card-action { display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; margin-top: auto; font-weight: 600; }
+.project-card .card-action { text-decoration: none; }
 .card-action:focus-visible { outline-offset: 3px; }
 .project-service { color: var(--category, var(--cocoa)); font-size: .85rem; font-weight: 600; }
 .project-meta, .project-hero figcaption { color: var(--muted); font-size: .9rem; }
