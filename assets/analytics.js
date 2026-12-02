@@ -8,7 +8,9 @@
   const spanish = /^es(?:-|$)/i.test(document.documentElement.lang);
   const copy = spanish ? {
     title: 'Preferencias de cookies',
-    description: 'Con tu permiso, Google Analytics usa cookies y recibe datos sobre las páginas que visitas y cómo usas este sitio. Usamos esta información para mejorar el sitio. Puedes cambiar tu elección aquí en cualquier momento.',
+    heading: 'Ayúdame a mejorar',
+    description: 'Me da curiosidad saber qué te trae por aquí y qué te resulta útil. Con tu permiso, Google Analytics usa cookies para ayudarme a entender cómo se usa este sitio, mejorar la experiencia y orientar mi trabajo.',
+    preferences: 'Puedes cambiar tus preferencias en cualquier momento.',
     privacy: 'Cómo utiliza Google estos datos',
     allow: 'Permitir analítica',
     deny: 'Rechazar analítica',
@@ -16,7 +18,9 @@
     denied: 'Analítica desactivada.',
   } : {
     title: 'Cookie settings',
-    description: 'With your permission, Google Analytics uses cookies and receives information about the pages you visit and how you use this site. We use this information to improve the site. You can change your choice here at any time.',
+    heading: 'Help me improve',
+    description: "I'm curious about what brings you here and what you find useful. With your permission, Google Analytics uses cookies to help me understand how people use this website, improve the experience, and shape the work I do.",
+    preferences: 'You can change your preferences at any time.',
     privacy: 'How Google uses this data',
     allow: 'Allow analytics',
     deny: 'Decline analytics',
@@ -78,8 +82,10 @@
   // All interpolated strings come from the fixed translations above.
   settings.innerHTML = `<button class="analytics-settings-link" type="button" aria-haspopup="dialog">${copy.title}</button>
   <dialog class="analytics-settings" aria-labelledby="analytics-settings-title">
-    <h2 id="analytics-settings-title" tabindex="-1" autofocus>${copy.title}</h2>
-    <p>${copy.description} <a href="https://policies.google.com/technologies/partner-sites?hl=${spanish ? 'es' : 'en'}">${copy.privacy}</a>.</p>
+    <h2 id="analytics-settings-title" tabindex="-1" autofocus>${copy.heading}</h2>
+    <p>${copy.description}</p>
+    <p>${copy.preferences}</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites${spanish ? '?hl=es' : ''}">${copy.privacy}</a></p>
     <div class="analytics-actions">
       <button class="button secondary" type="button" value="granted">${copy.allow}</button>
       <button class="button secondary" type="button" value="denied">${copy.deny}</button>
