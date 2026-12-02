@@ -76,28 +76,35 @@
   }
 
   // All interpolated strings come from the fixed translations above.
-  settings.innerHTML = `<details class="analytics-settings">
-    <summary>${copy.title}</summary>
+  settings.innerHTML = `<button class="analytics-settings-link" type="button" aria-haspopup="dialog">${copy.title}</button>
+  <dialog class="analytics-settings" aria-labelledby="analytics-settings-title">
+    <h2 id="analytics-settings-title" tabindex="-1" autofocus>${copy.title}</h2>
     <p>${copy.description} <a href="https://policies.google.com/technologies/partner-sites?hl=${spanish ? 'es' : 'en'}">${copy.privacy}</a>.</p>
     <div class="analytics-actions">
       <button class="button secondary" type="button" value="granted">${copy.allow}</button>
       <button class="button secondary" type="button" value="denied">${copy.deny}</button>
     </div>
     <p role="status"></p>
-  </details>`;
-  const panel = settings.firstElementChild;
+  </dialog>`;
+  const trigger = settings.firstElementChild;
+  const panel = settings.querySelector('dialog');
   const status = panel.querySelector('[role="status"]');
 
   function showChoice(choice) {
     status.textContent = choice === 'granted' ? copy.allowed : choice === 'denied' ? copy.denied : '';
   }
 
-  panel.open = preference !== 'granted' && preference !== 'denied';
+  trigger.addEventListener('click', () => panel.showModal());
   showChoice(preference);
-  if (preference === 'granted' || preference === 'denied') applyConsent(preference);
+  if (preference === 'granted' || preference === 'denied') {
+    applyConsent(preference);
+  } else {
+    panel.showModal();
+  }
 
   for (const button of panel.querySelectorAll('button')) {
     button.addEventListener('click', () => {
+      panel.close();
       if (preference === button.value) return;
       preference = button.value;
       try {
@@ -115,5 +122,6 @@
     preference = event.newValue;
     applyConsent(preference);
     showChoice(preference);
+    if (panel.open && (preference === 'granted' || preference === 'denied')) panel.close();
   });
 })();

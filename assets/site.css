@@ -180,8 +180,29 @@ main { flex: 1; }
 .guide-contact { margin-top: 1.75rem; }
 @media (max-width: 35rem) { .guide-body { padding-left: 1rem; } }
 
-.analytics-settings { margin-top: 1rem; font-size: .88rem; }
-.analytics-settings summary { cursor: pointer; width: fit-content; }
-.footer .analytics-settings p { max-width: 65ch; margin-top: .6rem; }
+.analytics-settings-link {
+  margin-top: 1rem;
+  padding: .35rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: .88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.analytics-settings {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 .75rem 2.5rem rgb(0 0 0 / .2);
+}
+.analytics-settings::backdrop { background: rgb(0 0 0 / .45); }
+.analytics-settings h2 { margin: 0; font-size: 1.25rem; }
+.footer .analytics-settings p { margin-top: .65rem; }
+.analytics-settings [role="status"]:empty { display: none; }
 .analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .analytics-actions button { cursor: pointer; }
